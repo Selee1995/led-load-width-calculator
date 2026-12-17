@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED Screen Load-Width Calculator: Cabinets, Pixels and Port Load</title>
+<meta name="description" content="Free LED display load-width calculator. Enter pixel pitch, cabinet size and target screen size to get the cabinet grid, pixel resolution and the maximum width one Ethernet port can carry at that screen height.">
+<link rel="canonical" href="https://selee1995.github.io/led-load-width-calculator/">
+<meta name="robots" content="index,follow">
+<style>
+:root{
+  --ink:#0f172a; --muted:#5a6b82; --line:#dbe3ee; --bg:#f5f7fb; --card:#ffffff;
+  --brand:#0b57d0; --brand-dark:#0a3f96; --brand-soft:#eaf1ff;
+  --ok:#0c7a43; --ok-soft:#e7f6ee; --warn:#9a5b00; --warn-soft:#fff4e0; --bad:#b3261e; --bad-soft:#fdecea;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header.site{background:#0b1c3d;color:#dbe7ff}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+.brand{font-weight:700;letter-spacing:.02em;font-size:15px;color:#fff;text-decoration:none}
+.brand span{color:#8fb4ff;font-weight:500}
+nav.top{display:flex;gap:18px;font-size:14px}
+nav.top a{color:#c9d9ff;text-decoration:none}
+nav.top a:hover{color:#fff;text-decoration:underline}
+.hero{padding:44px 0 26px}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:4px 11px;font-weight:700}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:14px 0 10px;letter-spacing:-.02em}
+.lede{max-width:760px;color:var(--muted);font-size:18px;margin:0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.presets button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;color:var(--ink)}
+.presets button:hover{border-color:var(--brand);color:var(--brand)}
+.presets .lbl{font-size:13px;color:var(--muted);align-self:center;margin-right:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.panel h2{font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:700}
+.field{display:grid;grid-template-columns:1fr 132px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #e8eef6}
+.field:last-child{border-bottom:0}
+.field label{font-size:14.5px;line-height:1.35}
+.field label small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}
+.field input{width:100%;padding:9px 10px;border:1px solid #c5d2e3;border-radius:8px;font:inherit;font-family:var(--mono);font-size:15px;text-align:right;background:#fff}
+.field input:focus{outline:2px solid #9fc0ff;outline-offset:1px;border-color:var(--brand)}
+.hint{font-size:13px;color:var(--muted);margin:14px 0 0;line-height:1.5}
+.result{margin-top:22px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.tile .k{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.tile .v{font-family:var(--mono);font-size:21px;font-weight:700;margin-top:3px;letter-spacing:-.01em}
+.tile .s{font-size:12.5px;color:var(--muted)}
+.headline{margin-top:12px;border-radius:14px;padding:20px 22px;background:linear-gradient(120deg,#0b2a63,#0b57d0);color:#fff}
+.headline .k{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.82;font-weight:700}
+.headline .big{font-family:var(--mono);font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.1;margin:6px 0 4px;letter-spacing:-.02em}
+.headline .sub{font-size:14.5px;opacity:.95}
+.verdicts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.verdict{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:11px 14px;font-size:14.5px;line-height:1.45}
+.verdict b{font-weight:700}
+.v-ok{background:var(--ok-soft);color:#0b4f2d}
+.v-warn{background:var(--warn-soft);color:#6d4200}
+.v-bad{background:var(--bad-soft);color:#7d1d16}
+.v-neutral{background:#eef2f8;color:#243349}
+.diagram{margin-top:16px}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram .cap{font-size:12.5px;color:var(--muted);margin-top:6px}
+.explain{margin-top:26px}
+.explain h2,.faq h2{font-size:22px;margin:0 0 12px;letter-spacing:-.01em}
+.formula{background:#0d1b33;color:#d7e5ff;border-radius:12px;padding:16px 18px;font-family:var(--mono);font-size:13.5px;line-height:1.75;overflow-x:auto;white-space:pre-line}
+.formula .c{color:#7fa8e8}
+.explain ul{padding-left:20px;color:#243349}
+.explain li{margin:7px 0}
+details{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 16px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+details p{color:#243349;margin:8px 0 0}
+footer.site{margin:34px 0 26px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer.site a{color:var(--brand)}
+.btnline{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btnline button{cursor:pointer;border:1px solid #c5d2e3;background:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px}
+.btnline button:hover{border-color:var(--brand);color:var(--brand)}
+.cta{margin-top:18px;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:14px 18px;background:#fff;font-size:14.5px}
+.cta b{font-weight:700}
+@media(max-width:820px){
+  .grid2{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .field{grid-template-columns:1fr 118px}
+  header.site .wrap{min-height:52px;gap:10px}
+  nav.top{gap:12px;font-size:13px}
+  nav.top a{white-space:nowrap}
+  .brand span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Stellux <span>· LED Load-Width Calculator</span></a>
+    <nav class="top">
+      <a href="used-led-wall-load-width-guide.html">Buying guide</a>
+      <a href="https://usedled.net/" target="_blank" rel="noopener">usedled.net</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">Free tool · no sign-up</span>
+    <h1>LED Screen Load-Width Calculator</h1>
+    <p class="lede">Find out how many cabinets a screen needs across, the pixel resolution that produces, how many Ethernet ports it takes, and how wide one port can drive at that screen height. Built for buyers and techs sizing a used LED wall before the deposit.</p>
+    <div class="presets" aria-label="Example presets">
+      <span class="lbl">Load an example:</span>
+      <button type="button" data-p="3.91,500,500,6,3">P3.91 rental · 6 × 3 m</button>
+      <button type="button" data-p="3.91,500,500,6,6">P3.91 rental · 6 × 6 m</button>
+      <button type="button" data-p="2.5,500,500,4,2">P2.5 indoor · 4 × 2 m</button>
+      <button type="button" data-p="6.67,960,960,9.6,4.8">P6.67 outdoor · 9.6 × 4.8 m</button>
+    </div>
+  </section>
+
+  <section class="grid2" aria-label="Inputs">
+    <div class="panel">
+      <h2>1 · The screen</h2>
+      <div class="field">
+        <label for="pitch">Pixel pitch <small>Millimetres, centre to centre</small></label>
+        <input id="pitch" type="number" inputmode="decimal" min="0.4" step="0.01" value="3.91">
+      </div>
+      <div class="field">
+        <label for="cabW">Cabinet width <small>Millimetres, one cabinet</small></label>
+        <input id="cabW" type="number" inputmode="decimal" min="50" step="1" value="500">
+      </div>
+      <div class="field">
+        <label for="cabH">Cabinet height <small>Millimetres, one cabinet</small></label>
+        <input id="cabH" type="number" inputmode="decimal" min="50" step="1" value="500">
+      </div>
+      <div class="field">
+        <label for="targetW">Target screen width <small>Metres you want to cover</small></label>
+        <input id="targetW" type="number" inputmode="decimal" min="0.1" step="0.1" value="6">
+      </div>
+      <div class="field">
+        <label for="targetH">Target screen height <small>Metres you want to cover</small></label>
+        <input id="targetH" type="number" inputmode="decimal" min="0.1" step="0.1" value="3">
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>2 · The controller</h2>
+      <div class="field">
+        <label for="cardCap">Sending card total capacity <small>Pixels the card can load</small></label>
+        <input id="cardCap" type="number" inputmode="numeric" min="1000" step="1000" value="2300000">
+      </div>
+      <div class="field">
+        <label for="cardPorts">Ethernet ports on the card <small>Gigabit output ports</small></label>
+        <input id="cardPorts" type="number" inputmode="numeric" min="1" step="1" value="4">
+      </div>
+      <div class="field">
+        <label for="portCap">Capacity per port <small>Pixels one port can carry</small></label>
+        <input id="portCap" type="number" inputmode="numeric" min="1000" step="1000" value="650000">
+      </div>
+      <div class="field">
+        <label for="portMaxW">Max width per port <small>Pixels across, receiving-card limit</small></label>
+        <input id="portMaxW" type="number" inputmode="numeric" min="16" step="16" value="512">
+      </div>
+      <p class="hint">The four controller numbers are placeholders for a common gigabit-class card. Replace them with the loading figures printed on your own sending card and receiving card datasheets; the calculator does no guessing about your hardware.</p>
+    </div>
+  </section>
+
+  <section class="result" id="result" aria-live="polite">
+    <div class="headline">
+      <div class="k">Load width per port at this screen height</div>
+      <div class="big" id="hWidth">–</div>
+      <div class="sub" id="hSub">–</div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="k">Cabinets</div><div class="v" id="tCabs">–</div><div class="s" id="tCabsSub">–</div></div>
+      <div class="tile"><div class="k">Built size</div><div class="v" id="tSize">–</div><div class="s" id="tSizeSub">–</div></div>
+      <div class="tile"><div class="k">Resolution</div><div class="v" id="tRes">–</div><div class="s" id="tResSub">–</div></div>
+      <div class="tile"><div class="k">Total pixels</div><div class="v" id="tPx">–</div><div class="s" id="tPxSub">–</div></div>
+    </div>
+
+    <div class="verdicts" id="verdicts"></div>
+
+    <div class="panel diagram" style="margin-top:14px">
+      <h2>Port bands on the cabinet grid</h2>
+      <div id="gridWrap"></div>
+      <div class="cap" id="gridCap">Each vertical band is the share of the screen carried by one Ethernet port.</div>
+      <div class="btnline">
+        <button type="button" id="copyBtn">Copy result summary</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="explain">
+    <h2>How the numbers are worked out</h2>
+    <div class="formula">
+<span class="c">// pixels inside one cabinet</span>
+cabinet px = round(cabinet mm / pitch mm)
+
+<span class="c">// whole cabinets only: a screen cannot be built from part of a cabinet</span>
+columns = ceil(target width mm / cabinet width mm)
+rows    = ceil(target height mm / cabinet height mm)
+
+<span class="c">// how wide one port can run at this screen height</span>
+px across per port = min( floor(port capacity / screen height px), max width per port )
+whole columns per port = floor(px across per port / cabinet px width)
+band pixels = whole columns per port × cabinet px width × screen height px
+
+<span class="c">// ports actually needed for the full width</span>
+ports = ceil(columns / whole columns per port)
+    <ul>
+      <li><strong>Every number rounds against you, not for you.</strong> Widths round up to a whole cabinet; the port calculation rounds down to a whole cabinet column. Both choices keep the result buildable on site instead of merely correct on paper.</li>
+      <li><strong>Height, not width, decides the load width.</strong> A port's pixel budget is spent on the whole rectangle it feeds. Double the screen height and the same port can usually drive only half as far across, because every column now costs twice as many pixels.</li>
+      <li><strong>The column limit is separate from the pixel limit.</strong> A receiving card may stop at a fixed number of columns per port even when pixel capacity is left over. The smaller of the two limits wins, which is why both are separate inputs.</li>
+      <li><strong>This is a planning estimate.</strong> Real installations also depend on scan mode, driver ICs, whether ports are split top-to-bottom, and the mapping you load in software. Confirm the final layout in your controller software before cutting cable or booking rigging.</li>
+    </ul>
+    <div class="cta">
+      <b>Sizing a whole batch, not one screen?</b> <a href="https://usedled.net/" target="_blank" rel="noopener">Stellux</a> sells inspected used LED walls, used LED screens and spare cabinets by batch, graded A to D with burn-in records. Read the <a href="used-led-wall-load-width-guide.html">load-width buying guide</a> before you request a quote.
+    </div>
+  </section>
+
+  <section class="faq" style="margin-top:28px">
+    <h2>Questions buyers ask</h2>
+    <details open>
+      <summary>Why does a slightly wider screen suddenly need an extra port?</summary>
+      <p>Because each port is filled in whole cabinet columns. If one port carries four columns and you add a fifth, the extra column cannot borrow leftover pixels from the same port: it opens a new band. The calculator shows the break points for this reason: the same height, one column wider, can move you from three ports to four.</p>
+    </details>
+    <details>
+      <summary>Does the load width change if I hang the screen in a different shape?</summary>
+      <p>Yes. Load width is a property of the rectangle a port feeds, not of the batch. Re-shape a batch from 6 × 3 m into 4.5 × 4 m with the same cabinets and the pixel height rises, so the width one port can drive falls. Run both shapes through the calculator before you commit to a truss layout.</p>
+    </details>
+    <details>
+      <summary>Is the pixel pitch the same as the cabinet resolution?</summary>
+      <p>No. Pitch is the distance between pixel centres in millimetres; cabinet resolution is the cabinet's width and height divided by that pitch. A 500 mm cabinet at 3.91 mm pitch gives roughly 128 × 128 pixels, and it is the pixel count, not the millimetre size, that the controller cares about.</p>
+    </details>
+    <details>
+      <summary>Can I trust these defaults for my controller?</summary>
+      <p>Treat them as an example only. Capacity, port count and maximum columns per port vary by model and firmware. Enter the numbers from your own datasheet; the arithmetic is deliberately kept visible above so you can check any result by hand.</p>
+    </details>
+  </section>
+
+  <footer class="site">
+    <p>Built by <a href="https://usedled.net/" target="_blank" rel="noopener">Stellux · usedled.net</a> — inspected used LED displays and spare parts. The calculator runs entirely in your browser: no account, no cookies, no data leaves this page.</p>
+    <p>Source and notes: <a href="https://github.com/Selee1995/led-load-width-calculator" target="_blank" rel="noopener">github.com/Selee1995/led-load-width-calculator</a> · Buying guide: <a href="used-led-wall-load-width-guide.html">How wide can one port drive?</a></p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var IDS = ["pitch","cabW","cabH","targetW","targetH","cardCap","cardPorts","portCap","portMaxW"];
+  var PALETTE = ["#0b57d0","#2f86e0","#0e9f6e","#7c3aed","#c2410c","#0891b2"];
+  var last = null;
+
+  function fmt(n, d){ return Number(n).toLocaleString("en-US",{minimumFractionDigits:d||0, maximumFractionDigits:d||0}); }
+  function pct(n){ return (n*100).toFixed(0) + "%"; }
+
+  function readInputs(){
+    var o = {};
+    IDS.forEach(function(k){
+      var v = parseFloat($(k).value);
+      o[k] = (isFinite(v) && v > 0) ? v : NaN;
+    });
+    return o;
+  }
+
+  function compute(i){
+    for (var k = 0; k < IDS.length; k++){ if (!isFinite(i[IDS[k]])) return {error:"Enter a positive number in every field to see a result."}; }
+    var cabPxW = Math.round(i.cabW / i.pitch);
+    var cabPxH = Math.round(i.cabH / i.pitch);
+    if (cabPxW < 1 || cabPxH < 1) return {error:"Check pitch and cabinet size: one cabinet would be less than one pixel."};
+    var cols = Math.ceil(i.targetW * 1000 / i.cabW - 1e-9);
+    var rows = Math.ceil(i.targetH * 1000 / i.cabH - 1e-9);
+    var W = cols * i.cabW / 1000, H = rows * i.cabH / 1000;
+    var pxW = cols * cabPxW, pxH = rows * cabPxH, total = pxW * pxH;
+
+    var capByPixels = Math.floor(i.portCap / pxH);
+    var widthPxPerPort = Math.min(capByPixels, i.portMaxW);
+    var colsPerPort = Math.floor(widthPxPerPort / cabPxW);
+    if (colsPerPort > cols) colsPerPort = cols;
+    var bandColsW = colsPerPort * cabPxW;
+    var bandPixels = bandColsW * pxH;
+    var portsNeeded = colsPerPort > 0 ? Math.ceil(cols / colsPerPort) : Infinity;
+    var lastBandCols = cols - (portsNeeded - 1) * colsPerPort;
+
+    return {
+      cabPxW:cabPxW, cabPxH:cabPxH, cols:cols, rows:rows, W:W, H:H, area:W*H,
+      pxW:pxW, pxH:pxH, total:total, widthPxPerPort:widthPxPerPort, colsPerPort:colsPerPort,
+      bandColsW:bandColsW, bandPixels:bandPixels, portsNeeded:portsNeeded,
+      bandW:colsPerPort * i.cabW / 1000, lastBandCols:lastBandCols, i:i
+    };
+  }
+
+  function verdicts(c){
+    var i = c.i, out = [];
+    var cardUse = c.total / i.cardCap;
+    if (c.total <= i.cardCap){
+      out.push(["ok","<b>Card load fits.</b> " + fmt(c.total) + " px is " + pct(cardUse) + " of a " + fmt(i.cardCap) + " px sending card, so one card covers the whole screen."]);
+    } else {
+      out.push(["bad","<b>Over the card's total capacity.</b> " + fmt(c.total) + " px is " + pct(cardUse) + " of " + fmt(i.cardCap) + " px. Split the wall across two sending cards, or reduce the pixel count."]);
+    }
+    if (c.colsPerPort === 0){
+      out.push(["bad","<b>No port can carry a single column.</b> One cabinet column is " + fmt(c.cabPxW) + " px wide and the per-port width limit is " + fmt(i.portMaxW) + " px. Check the max-width field, or step to a cabinet with fewer columns."]);
+    } else {
+      var bandUse = c.bandPixels / i.portCap;
+      if (isFinite(c.portsNeeded) && c.portsNeeded <= i.cardPorts){
+        out.push(["ok","<b>Port count fits.</b> The full " + fmt(c.cols) + " columns need " + c.portsNeeded + " of the card's " + fmt(i.cardPorts) + " ports; each port covers " + fmt(c.colsPerPort) + " columns (" + c.bandW.toFixed(2) + " m). The last port carries " + fmt(c.lastBandCols) + " column" + (c.lastBandCols === 1 ? "" : "s") + "."]);
+      } else if (isFinite(c.portsNeeded)) {
+        out.push(["bad","<b>More ports than the card has.</b> The full width needs " + c.portsNeeded + " ports at " + fmt(c.colsPerPort) + " columns each, but the card has " + fmt(i.cardPorts) + ". Add a second card, or run the wall shorter or narrower."]);
+      }
+      out.push([bandUse >= 0.9 ? "warn" : "neutral","<b>Busiest band:</b> " + fmt(c.bandPixels) + " px per port, " + pct(bandUse) + " of the " + fmt(i.portCap) + " px port capacity." + (bandUse >= 0.9 ? " That is within a few percent of the ceiling; check firmware limits before you rely on it." : "")]);
+      if (c.widthPxPerPort < i.portMaxW){
+        out.push(["neutral","<b>Pixel capacity is the binding limit here, not the column limit.</b> At " + fmt(c.pxH) + " px high a port could span " + fmt(c.widthPxPerPort) + " px, which is below the " + fmt(i.portMaxW) + " px column limit."]);
+      } else {
+        out.push(["neutral","<b>The column limit is the binding limit here.</b> At " + fmt(c.pxH) + " px high the pixel budget would allow " + fmt(Math.min(Math.floor(i.portCap / c.pxH), 999999)) + " px per port, but the " + fmt(i.portMaxW) + " px max-width setting caps it first."]);
+      }
+    }
+    return out;
+  }
+
+  function drawGrid(c){
+    var wrap = $("gridWrap");
+    var i = c.i;
+    if (c.cols > 64 || c.rows > 40){
+      wrap.innerHTML = '<p class="hint">Grid too large to draw (' + c.cols + " × " + c.rows + " cabinets). The figures above still apply.</p>";
+      return;
+    }
+    var VW = 980, pad = 0;
+    var cw = VW / c.cols, ch = Math.min(cw, 46);
+    var H = ch * c.rows;
+    var labelH = 22;
+    var s = '<svg viewBox="0 0 ' + VW + " " + (H + labelH) + '" role="img" aria-label="Cabinet grid, ' + c.cols + " columns by " + c.rows + ' rows, grouped into ' + (isFinite(c.portsNeeded) ? c.portsNeeded : 0) + ' port bands">';
+    var bandIdx, portNo, x, y, r, col, color, bandW, label;
+    for (col = 0; col < c.cols; col++){
+      bandIdx = c.colsPerPort > 0 ? Math.floor(col / c.colsPerPort) : 0;
+      color = PALETTE[bandIdx % PALETTE.length];
+      for (r = 0; r < c.rows; r++){
+        s += '<rect x="' + (col*cw).toFixed(1) + '" y="' + (r*ch).toFixed(1) + '" width="' + cw.toFixed(1) + '" height="' + ch.toFixed(1) + '" fill="' + color + '" stroke="#ffffff" stroke-width="1"/>';
+      }
+    }
+    s += '<rect x="0.5" y="0.5" width="' + (VW-1) + '" height="' + (H-1) + '" fill="none" stroke="#0f172a" stroke-width="1.5"/>';
+    if (c.colsPerPort > 0 && isFinite(c.portsNeeded)){
+      for (portNo = 0; portNo < c.portsNeeded; portNo++){
+        bandW = (portNo === c.portsNeeded - 1 ? c.lastBandCols : c.colsPerPort) * cw;
+        x = portNo * c.colsPerPort * cw;
+        if (bandW >= 26){
+          label = "Port " + (portNo + 1);
+          s += '<text x="' + (x + bandW/2).toFixed(1) + '" y="' + (H + 15) + '" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#5a6b82">' + label + "</text>";
+        }
+      }
+    }
+    s += "</svg>";
+    wrap.innerHTML = s;
+  }
+
+  function render(){
+    var i = readInputs();
+    var c = compute(i);
+    var vBox = $("verdicts");
+
+    if (c.error){
+      $("hWidth").textContent = "–";
+      $("hSub").textContent = c.error;
+      ["tCabs","tSize","tRes","tPx"].forEach(function(k){ $(k).textContent = "–"; });
+      ["tCabsSub","tSizeSub","tResSub","tPxSub"].forEach(function(k){ $(k).textContent = "–"; });
+      vBox.innerHTML = "";
+      $("gridWrap").innerHTML = "";
+      last = null;
+      return;
+    }
+    last = c;
+
+    $("hWidth").textContent = c.colsPerPort > 0 ? (c.bandW.toFixed(2) + " m per port") : "No fit";
+    if (c.colsPerPort > 0){
+      $("hSub").textContent = c.colsPerPort + " cabinet" + (c.colsPerPort === 1 ? "" : "s") + " across (" + fmt(c.bandColsW) + " px) at " + fmt(c.pxH) + " px screen height · " + fmt(c.bandPixels) + " px on that port · " + c.portsNeeded + " port" + (c.portsNeeded === 1 ? "" : "s") + " for the full width";
+    } else {
+      $("hSub").textContent = "A single cabinet column is wider than the per-port width limit, so no port can carry the screen at this height.";
+    }
+
+    $("tCabs").textContent = c.cols + " × " + c.rows;
+    $("tCabsSub").textContent = fmt(c.cols * c.rows) + " cabinets · each " + c.cabPxW + " × " + c.cabPxH + " px";
+    $("tSize").textContent = c.W.toFixed(2) + " × " + c.H.toFixed(2) + " m";
+    $("tSizeSub").textContent = c.area.toFixed(2) + " m² built from a " + i.targetW + " × " + i.targetH + " m request";
+    $("tRes").textContent = fmt(c.pxW) + " × " + fmt(c.pxH);
+    $("tResSub").textContent = "pixels, " + c.cols + " cabinets wide";
+    $("tPx").textContent = fmt(c.total);
+    $("tPxSub").textContent = pct(c.total / i.cardCap) + " of one card's capacity";
+
+    var v = verdicts(c), html = "";
+    v.forEach(function(row){ html += '<div class="verdict v-' + row[0] + '"><div>' + row[1] + "</div></div>"; });
+    vBox.innerHTML = html;
+
+    drawGrid(c);
+    $("gridCap").textContent = "Each colour band is the share of one Ethernet port: " + (isFinite(c.portsNeeded) ? c.portsNeeded + " port" + (c.portsNeeded === 1 ? "" : "s") : "no valid split") + " over " + c.cols + " columns × " + c.rows + " rows.";
+  }
+
+  function summary(){
+    if (!last) return "";
+    var c = last, i = c.i;
+    return [
+      "LED Load-Width Calculator — result",
+      "Screen: pitch " + i.pitch + " mm, cabinet " + i.cabW + " × " + i.cabH + " mm, target " + i.targetW + " × " + i.targetH + " m",
+      "Grid: " + c.cols + " × " + c.rows + " cabinets (" + fmt(c.cols*c.rows) + "), each " + c.cabPxW + " × " + c.cabPxH + " px",
+      "Built size: " + c.W.toFixed(2) + " × " + c.H.toFixed(2) + " m (" + c.area.toFixed(2) + " m²)",
+      "Resolution: " + fmt(c.pxW) + " × " + fmt(c.pxH) + " px, total " + fmt(c.total) + " px",
+      "Controller: card " + fmt(i.cardCap) + " px on " + i.cardPorts + " ports, " + fmt(i.portCap) + " px per port, max " + fmt(i.portMaxW) + " px wide per port",
+      "Load width per port at this height: " + (c.colsPerPort > 0 ? c.bandW.toFixed(2) + " m (" + c.colsPerPort + " cabinets, " + fmt(c.bandColsW) + " px, " + fmt(c.bandPixels) + " px loaded)" : "none"),
+      "Ports needed for the full width: " + (isFinite(c.portsNeeded) ? c.portsNeeded : "n/a"),
+      "Source: https://selee1995.github.io/led-load-width-calculator/"
+    ].join("\n");
+  }
+
+  IDS.forEach(function(k){ $(k).addEventListener("input", render); });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function(btn){
+    btn.addEventListener("click", function(){
+      var p = btn.getAttribute("data-p").split(",");
+      $("pitch").value = p[0]; $("cabW").value = p[1]; $("cabH").value = p[2]; $("targetW").value = p[3]; $("targetH").value = p[4];
+      render();
+      $("result").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var txt = summary();
+    var btn = this;
+    function done(ok){ btn.textContent = ok ? "Copied" : "Select and copy manually"; setTimeout(function(){ btn.textContent = "Copy result summary"; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(false); });
+    } else { done(false); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
