@@ -34,7 +34,7 @@ The controller values shipped as defaults (2,300,000 px per card, 4 ports, 650,0
 |---|---|
 | `index.html` | The calculator (HTML, CSS and JavaScript in one file) |
 | `used-led-wall-load-width-guide.html` | Buying guide: *Load Width Before You Buy: How Wide One Ethernet Port Can Actually Drive a Used LED Wall* |
-| `images/` | Photographs used in the guide |
+| photographs | The two site photographs in the guide are served from usedled.net (`wp-content/uploads/2026/12/load-width-gs-unilumin.jpg` and `load-width-gs-fabulux.jpg`), so this repository stays text-only |
 
 ## Buying guide
 
