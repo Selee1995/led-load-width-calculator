@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load Width Before You Buy: How Wide One Port Drives a Used LED Wall</title>
+<meta name="description" content="A buyer's guide to LED display load width: how cabinet columns, screen height and port pixel capacity decide how wide one Ethernet port can drive, with worked examples and questions to ask before buying a used LED wall.">
+<link rel="canonical" href="https://selee1995.github.io/led-load-width-calculator/used-led-wall-load-width-guide.html">
+<meta name="robots" content="index,follow">
+<style>
+:root{--ink:#0f172a;--muted:#5a6b82;--line:#dbe3ee;--bg:#f5f7fb;--brand:#0b57d0;--brand-soft:#eaf1ff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--brand)}
+header.site{background:#0b1c3d;color:#dbe7ff}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+.brand{font-weight:700;font-size:15px;color:#fff;text-decoration:none}
+.brand span{color:#8fb4ff;font-weight:500}
+nav.top{display:flex;gap:18px;font-size:14px}
+nav.top a{color:#c9d9ff;text-decoration:none}
+nav.top a:hover{color:#fff;text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+article{padding:40px 0 10px}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:18px}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.14;letter-spacing:-.02em;margin:0 0 14px}
+.meta{color:var(--muted);font-size:14.5px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px}
+.meta a{color:var(--brand)}
+h2{font-size:26px;line-height:1.25;letter-spacing:-.01em;margin:38px 0 12px}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:0 0 16px}
+figure{margin:26px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+figure img{display:block;width:100%;height:auto;border-radius:8px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.tbl{overflow-x:auto;margin:24px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eef3fa;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+td.num{font-family:var(--mono);white-space:nowrap}
+.callout{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:8px;padding:14px 18px;margin:24px 0;font-size:15.5px}
+.callout p:last-child{margin-bottom:0}
+code{font-family:var(--mono);font-size:.92em;background:#eef2f8;padding:1px 5px;border-radius:4px}
+pre{background:#0d1b33;color:#d7e5ff;border-radius:12px;padding:16px 18px;font-family:var(--mono);font-size:13.5px;line-height:1.7;overflow-x:auto}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+.cta{margin:34px 0 10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.cta h2{margin-top:0}
+footer.site{margin:30px 0 30px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+details{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;font-size:15.5px}
+@media(max-width:640px){header.site .wrap{min-height:52px;gap:10px}nav.top{gap:12px;font-size:13px}nav.top a{white-space:nowrap}.brand span{display:none}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Stellux <span>· LED Load-Width Calculator</span></a>
+    <nav class="top">
+      <a href="index.html">Calculator</a>
+      <a href="https://usedled.net/" target="_blank" rel="noopener">usedled.net</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<article>
+  <p class="crumb"><a href="index.html">Calculator</a> / Buying guide</p>
+  <h1>Load Width Before You Buy: How Wide One Ethernet Port Can Actually Drive a Used LED Wall</h1>
+  <p class="meta">Published by Stellux (usedled.net) · 17 December 2026 · About 8 minutes' reading · <a href="index.html">Open the free load-width calculator</a></p>
+
+  <p>A used LED wall listing usually arrives as three numbers: pixel pitch, cabinet size and a price. Everything else the buyer has to work out. One of those unwritten numbers causes more surprises than any other: how the width of the screen will be carried by the controller. A wall can be built from perfectly healthy used LED panels and still need a second sending card, an extra port or a different cabinet count, purely because of where its columns fall relative to what one port can load. That quantity is the load width, and it is worth settling before a deposit rather than on the day the wall is rigged.</p>
+
+  <h2>Two limits hiding in one number</h2>
+  <p>Every Ethernet output on a sending card feeds a rectangle of pixels. That rectangle is bounded twice over. First there is a pixel budget: the total number of pixels the port can carry. Second there is a width ceiling: how many columns of pixels the receiving cards in the chain will accept, whatever pixel budget remains. A port stops at whichever boundary comes first.</p>
+  <p>Load width is the practical result of those two limits at a given screen height. Filling the port's pixel budget gives a maximum width in pixels; the column ceiling may cap it earlier; the answer is then rounded down to whole cabinet columns, because nobody ships two thirds of a cabinet. In practice the arithmetic looks like this:</p>
+  <pre>px across per port = min( floor(port capacity / screen height px), max width per port )
+whole columns per port = floor( px across per port / cabinet px width )
+ports needed = ceil( total columns / whole columns per port )</pre>
+  <p>The order of operations matters. Height is converted to pixels first, so a taller screen leaves less pixel budget for width. Then the width is expressed as a fraction of a cabinet, and the fraction is discarded. Only then does the port count appear. On a wall where the numbers happen to land badly, one more cabinet column can push the whole screen over an edge.</p>
+
+  <h2>Cabinet arithmetic comes before controller arithmetic</h2>
+  <p>Used LED video walls are sold by cabinet, not by square metre, and a target width is never built to the millimetre. A 6 m target built from 500 mm cabinets is twelve columns with no remainder. Ask for 6.2 m and you get thirteen columns, 6.5 m of built width, and a bill for the extra column. The same rounding applies to height.</p>
+  <p>Each cabinet also has a fixed pixel size. A 500 mm cabinet at 3.91 mm pitch holds about 128 × 128 pixels; at 2.5 mm pitch the same cabinet holds 200 × 200. Pitch changes the pixel count without changing the metalwork, and the controller only cares about pixels. This is why two batches of the same physical size can need very different port plans.</p>
+
+  <figure>
+    <img src="images/gs-unilumin.jpg" width="1077" height="808" alt="Used P2 LED display cabinet standing in its open road case during intake">
+    <figcaption>A used P2 cabinet photographed in its road case during intake. The cabinet's label size, not the asking price, decides how many columns the wall will have and how many pixels each column costs.</figcaption>
+  </figure>
+
+  <h2>Five worked examples</h2>
+  <p>To make the arithmetic concrete, here are five combinations run through the <a href="index.html">load-width calculator</a>. All five use the same controller placeholder: a sending card with 2.3 million pixels of total capacity across four Ethernet ports, 650,000 pixels per port and a 512-pixel maximum width per port. Those figures are an example, not a specification; the principles hold whatever numbers your own datasheets carry.</p>
+
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Screen</th><th>Grid (columns × rows)</th><th>Resolution</th><th>Load width per port</th><th>Ports needed</th><th>Card load</th></tr></thead>
+    <tbody>
+      <tr><td>P3.91, 500 × 500 mm cabinets, 6 × 3 m</td><td class="num">12 × 6</td><td class="num">1536 × 768</td><td class="num">2.00 m (4 cabinets)</td><td class="num">3 of 4</td><td class="num">51%</td></tr>
+      <tr><td>Same, but 6 × 6 m tall</td><td class="num">12 × 12</td><td class="num">1536 × 1536</td><td class="num">1.50 m (3 cabinets)</td><td class="num">4 of 4</td><td class="num">103% (over capacity)</td></tr>
+      <tr><td>P2.5, 500 × 500 mm, 4 × 2 m</td><td class="num">8 × 4</td><td class="num">1600 × 800</td><td class="num">1.00 m (2 cabinets)</td><td class="num">4 of 4</td><td class="num">56%</td></tr>
+      <tr><td>P4.81, 500 × 1000 mm, 8 × 4 m</td><td class="num">16 × 4</td><td class="num">1664 × 832</td><td class="num">2.00 m (4 cabinets)</td><td class="num">4 of 4</td><td class="num">60%</td></tr>
+      <tr><td>P6.67, 960 × 960 mm, 9.6 × 4.8 m</td><td class="num">10 × 5</td><td class="num">1440 × 720</td><td class="num">2.88 m (3 cabinets)</td><td class="num">4 of 4</td><td class="num">45%</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Four lessons fall out of the table.</p>
+  <p><strong>Height is the expensive direction.</strong> The first two rows use the same cabinets, the same pitch and the same width. Doubling the height doubles the pixel count, so each column across now costs twice as many pixels, and the width a port can serve shrinks from 2.00 m to 1.50 m. The taller wall also crosses the card's total capacity. If a batch is going to be rebuilt tall for a stage backdrop, the port plan has to be redone, not reused.</p>
+  <p><strong>Fine pitch wastes port budget on rounding.</strong> In the third row a port could address 512 pixels across, but at 200 pixels per cabinet that is only two whole cabinets: 400 pixels used out of the budget, the remainder stranded. The port is genuinely busy at 49% of its capacity and the wall still needs all four ports. Buyers who plan from "650,000 pixels per port" alone tend to underestimate port count on small-pitch cabinets.</p>
+  <p><strong>Bigger pitch buys width per port.</strong> In the last row the 960 mm cabinet at 6.67 mm pitch is 144 pixels wide, so three of them fit inside the 512-pixel ceiling. The same 650,000-pixel port now covers nearly 3 m of wall. Outdoor batches are usually easier on the controller than indoor fine-pitch of the same size, which is one reason a controller that ran an outdoor screen may come up short on an indoor one.</p>
+  <p><strong>Total capacity is the wrong single test.</strong> The card can be comfortably under its total pixel rating and still fail, because the load is distributed across ports and each port has its own rectangle. A buyer who checks only "total pixels against card capacity" will approve walls that cannot be wired as described.</p>
+
+  <h2>The half-metre that costs a sending card</h2>
+  <p>Here is the same P3.91 batch at the same 3 m height, widened in 500 mm steps on the placeholder card:</p>
+  <ul>
+    <li>6.0 m: 12 columns, 4 columns per port, <strong>3 ports</strong>, 51% of card capacity.</li>
+    <li>7.0 m: 14 columns, still 4 ports, last port carries 2 columns, 60% of card capacity.</li>
+    <li>8.0 m: 16 columns, 4 ports exactly, 68% of card capacity.</li>
+    <li>8.5 m: 17 columns, <strong>5 ports required</strong>, 73% of card capacity. The wall is still well inside the card's pixel rating and still needs another card.</li>
+  </ul>
+  <p>Nothing about the cabinets changed. The extra half metre added one column, the column opened a fifth band, and the card ran out of ports. A buyer negotiating a 8 m wall and tempted by "we can stretch it to 8.5 m at cost" is really being offered a second sending card and its cabling. Stretching to 9 m, or 18 columns, needs five ports as well. On this card the wall fits again only at 16 columns or fewer (8 m at 500 mm cabinets), or with a card that has more outputs.</p>
+
+  <h2>What the numbers do not cover</h2>
+  <p>Load width is a planning estimate, not a commissioning certificate. Real installations also depend on scan mode and driver configuration, on whether a port is split to feed two stacked areas rather than one band, on the mapping loaded in the control software, and on the receiving-card configuration that tells each cabinet how its pixels are routed. Two cabinets of the same model and pitch can carry different configuration files, and swapping them without matching the file is a classic cause of a half-blank screen. Our field note on <a href="https://usedled.net/novalct-port-mapping-and-loading-how-to-avoid-a-half-blank-screen/" target="_blank" rel="noopener">NovaLCT port mapping and loading</a> covers that side of the job; this guide only settles how much wall fits before anyone opens the software.</p>
+
+  <figure>
+    <img src="images/gs-fabulux.jpg" width="574" height="850" alt="A tall used LED cabinet standing upright beside stacked cabinets in the workshop">
+    <figcaption>A taller cabinet carries more rows per column. Load width is set by the finished rectangle a port feeds, so cabinet height and screen height both move the answer.</figcaption>
+  </figure>
+
+  <h2>What to ask before a deposit</h2>
+  <p>The point of running these numbers before buying a used LED wall is to turn a vague listing into a specification. Five questions, all answerable with documents rather than adjectives:</p>
+  <ol>
+    <li><strong>Which sending card, and what does its datasheet rate it at?</strong> Total pixel capacity and the number of Ethernet outputs, as printed by the maker, not as remembered by the salesperson.</li>
+    <li><strong>Which receiving card, and what is its maximum width per port?</strong> This is the ceiling that caps load width on small-pitch cabinets.</li>
+    <li><strong>What are the cabinet dimensions and the cabinet resolution?</strong> Both are needed; millimetres alone do not tell you how many pixels a column costs.</li>
+    <li><strong>Was the configuration file archived with the batch?</strong> If the cards must be rebuilt from scratch, add that work to your commissioning time. Our note on <a href="https://usedled.net/used-led-panels-for-sale-calibration-file/" target="_blank" rel="noopener">what a calibration file does on used LED panels for sale</a> explains what the file can and cannot restore.</li>
+    <li><strong>Which spare receiving cards and power supplies ship with the order?</strong> A port plan that depends on one specific card revision is fragile without a spare of the same revision.</li>
+  </ol>
+
+  <div class="callout">
+    <p><strong>Run your own batch.</strong> The <a href="index.html">LED load-width calculator</a> takes pitch, cabinet size, target screen size and your controller's loading figures, and returns the cabinet grid, the resolution, the load width per port and the number of ports required. It runs in the browser, needs no account, and shows the formula so the result can be checked by hand.</p>
+  </div>
+
+  <h2>Quick answers</h2>
+  <details open>
+    <summary>What is load width on an LED display?</summary>
+    <p>It is the width of screen that one Ethernet port from the sending card can drive at a given screen height, after the port's pixel capacity, the receiving card's maximum column count and the cabinet width have all been applied. It is usually smaller than the total width of the wall, because a wall is divided into several port bands.</p>
+  </details>
+  <details>
+    <summary>Why does the same used LED screen need more ports when it is built taller?</summary>
+    <p>A port's pixel budget is fixed. A taller screen means every column across costs more pixels, so the budget buys fewer columns. In the examples above, going from 3 m to 6 m high reduced the load width per port from 2.00 m to 1.50 m and pushed the total load past the card's rating.</p>
+  </details>
+  <details>
+    <summary>Can a used LED video wall for sale be over the card's total capacity but still under it per port?</summary>
+    <p>Yes, and the reverse also happens. The two tests are independent: total pixels against the card's rating, and ports required against ports available. A wall passes only when both pass. The 8.5 m example in this guide sits at 73% of the card's pixel rating and still needs a fifth port that the card does not have.</p>
+  </details>
+  <details>
+    <summary>Where can I see inspected stock that already has these figures on file?</summary>
+    <p><a href="https://usedled.net/" target="_blank" rel="noopener">Stellux</a> lists used LED walls, panels and spare parts by batch. Each batch is graded by condition and service age, and burn-in tested for 72 hours indoors or 96 hours outdoors before export. Product pages state the control system, pixel pitch and cabinet size, so the arithmetic above can be run before you ask for a quote.</p>
+  </details>
+
+  <div class="cta">
+    <h2>Next step</h2>
+    <p>Measure the space, pick the pitch and cabinet size you are being offered, then put the figures through the <a href="index.html">load-width calculator</a>. If the result shows a fifth port or a second card, you have found the real cost of that extra half metre before it reaches the invoice. When you are ready to compare batches, <a href="https://usedled.net/" target="_blank" rel="noopener">Stellux used LED display stock</a> is listed with the pitch, cabinet size and control system this guide asks for.</p>
+  </div>
+
+</article>
+
+<footer class="site">
+  <p>Published by Stellux · <a href="https://usedled.net/" target="_blank" rel="noopener">usedled.net</a> · Source repository: <a href="https://github.com/Selee1995/led-load-width-calculator" target="_blank" rel="noopener">github.com/Selee1995/led-load-width-calculator</a></p>
+  <p>Figures in the worked examples use the calculator's placeholder controller values (2,300,000 px per card, 4 ports, 650,000 px per port, 512 px maximum width per port). Replace them with your own datasheet values before planning an installation.</p>
+</footer>
+</div>
+</body>
+</html>
